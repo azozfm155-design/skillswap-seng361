@@ -1,24 +1,14 @@
-# README
+# SkillSwap
+A Rails app where students offer skills and request help,
+and the peer learning centre matches them and tracks sessions.
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Setup (Ruby 3.2+)
+    bundle install
+    ruby bin/rails db:setup
+    ruby bin/rails server
 
-Things you may want to cover:
+Open http://localhost:3000
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Demo accounts (local use only)
+centre@example.com, sara@example.com, omar@example.com
+Password: password123
