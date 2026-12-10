@@ -1,0 +1,33 @@
+<p>Signed in as <%= current_user.name %></p>
+<% if current_user.centre? %>
+  <h2>Match a request with a teacher</h2>
+  <%= form_with url: matches_path do |f| %>
+    <%= f.select :request_id, @requests.map { |p| ["#{p.skill} (#{p.user.name})", p.id] } %>
+    <%= f.select :offer_id, @offers.map { |p| ["#{p.skill} (#{p.user.name})", p.id] } %>
+    <%= f.submit "Create match" %>
+  <% end %>
+  <p>Completed sessions: <%= @matches.count(&:completed_at) %> of <%= @matches.size %></p>
+<% else %>
+  <h2>Offer a skill or ask for help</h2>
+  <%= form_with url: posts_path do |f| %>
+    <%= f.select :kind, [["I can teach", "offer"], ["I need help", "request"]] %>
+    <%= f.text_field :skill, placeholder: "Skill, e.g. Java", required: true %>
+    <%= f.text_area :details, placeholder: "Details and available times", required: true %>
+    <%= f.submit "Publish post" %>
+  <% end %>
+<% end %>
+<h2>Posts</h2>
+<ul>
+  <% @posts.each do |p| %>
+    <li><%= p.kind.capitalize %>: <%= p.skill %> (<%= p.user.name %>) <%= p.details %>
+      <%= button_to "Delete", post_path(p), method: :delete if p.user == current_user %></li>
+  <% end %>
+</ul>
+<h2>Sessions</h2>
+<ul>
+  <% @matches.each do |m| %>
+    <li><%= m.request.skill %>: <%= m.offer.user.name %> (<%= m.offer.user.email %>) teaches <%= m.request.user.name %> (<%= m.request.user.email %>).
+      <%= m.completed_at ? "Completed" : "Scheduled" %>
+      <%= button_to "Mark completed", match_path(m), method: :patch if current_user.centre? && !m.completed_at %></li>
+  <% end %>
+</ul>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>SkillSwap</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <style>
+    body{font-family:Verdana,sans-serif;max-width:44rem;margin:auto;padding:1rem;background:#fff;color:#14213d}
+    header{display:flex;justify-content:space-between;align-items:center;border-bottom:6px solid #fca311}
+    input,select,textarea,button{font:inherit;padding:.5rem;margin:.25rem 0;box-sizing:border-box;max-width:100%}
+    input,select,textarea{width:100%}
+    button{background:#14213d;color:#fff;border:0;border-radius:4px}
+    li{margin:.6rem 0}.alert{background:#ffe5b4;padding:.5rem}
+  </style>
+    <%= javascript_importmap_tags %>
+</head>
+<body>
+  <header><h1>SkillSwap</h1><%= button_to "Log out", logout_path, method: :delete if current_user %></header>
+  <% if flash[:alert] %><p class="alert"><%= flash[:alert] %></p><% end %>
+  <%= yield %>
+</body>
+</html>
